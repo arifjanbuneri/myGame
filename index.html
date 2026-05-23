@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Guess Game</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#1b2a41;
+    font-family:Arial;
+}
+
+.game-box{
+    width:350px;
+    background:#2c3e57;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+h1{
+    font-size:45px;
+}
+
+input{
+    width:80%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    font-size:20px;
+    margin-top:20px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:#00c853;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+#message{
+    margin-top:25px;
+    font-size:30px;
+    font-weight:bold;
+}
+
+#attempts{
+    margin-top:10px;
+    font-size:25px;
+    color:gold;
+}
+
+#restartBtn{
+    background:red;
+    display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="game-box">
+
+    <h1>🎯 Guess Game</h1>
+
+    <p>Guess a number between 1 - 100</p>
+
+    <input 
+        type="number" 
+        id="guessInput"
+        placeholder="Enter Number"
+    >
+
+    <br>
+
+    <button id="guessBtn" onclick="checkGuess()">
+        Guess
+    </button>
+
+    <button id="restartBtn" onclick="restartGame()">
+        Restart
+    </button>
+
+    <div id="message"></div>
+
+    <div id="attempts">
+        Attempts Left: 10
+    </div>
+
+</div>
+
+<script>
+
+let guessNumber = Math.floor(Math.random() * 100) + 1;
+
+let attemptsLeft = 10;
+
+function checkGuess(){
+
+    let input = document.getElementById("guessInput");
+
+    let guess = Number(input.value);
+
+    let message = document.getElementById("message");
+
+    let attempts = document.getElementById("attempts");
+
+    if(attemptsLeft <= 0){
+        return;
+    }
+
+    attemptsLeft--;
+
+    if(guess === guessNumber){
+
+        message.innerHTML = "🎉 Correct!";
+        message.style.color = "lightgreen";
+
+        endGame();
+
+    }
+    else if(guess > guessNumber){
+
+        message.innerHTML = "📈 Too High!";
+        message.style.color = "orange";
+
+    }
+    else{
+
+        message.innerHTML = "📉 Too Low!";
+        message.style.color = "yellow";
+    }
+
+    attempts.innerHTML =
+    `Attempts Left: ${attemptsLeft}`;
+
+    // INPUT CLEAR
+    input.value = "";
+
+    if(attemptsLeft === 0 && guess !== guessNumber){
+
+        message.innerHTML =
+        `💀 Game Over! Number was ${guessNumber}`;
+
+        message.style.color = "red";
+
+        endGame();
+    }
+}
+
+function endGame(){
+
+    document.getElementById("guessInput").disabled = true;
+
+    document.getElementById("guessBtn").disabled = true;
+
+    document.getElementById("restartBtn").style.display =
+    "inline-block";
+}
+
+function restartGame(){
+
+    guessNumber =
+    Math.floor(Math.random() * 100) + 1;
+
+    attemptsLeft = 10;
+
+    document.getElementById("guessInput").disabled = false;
+
+    document.getElementById("guessBtn").disabled = false;
+
+    document.getElementById("guessInput").value = "";
+
+    document.getElementById("message").innerHTML = "";
+
+    document.getElementById("attempts").innerHTML =
+    "Attempts Left: 10";
+
+    document.getElementById("restartBtn").style.display =
+    "none";
+}
+
+</script>
+
+</body>
+</html>
